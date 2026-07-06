@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love Confession ❤️</title>
+<title>Jisan ❤️ Nisita</title>
 
 <style>
 *{
@@ -15,167 +15,237 @@ font-family:Arial,sans-serif;
 
 body{
 height:100vh;
+overflow:hidden;
 display:flex;
 justify-content:center;
 align-items:center;
-background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
-overflow:hidden;
+background:linear-gradient(135deg,#ff4b91,#ff6fa5,#ffc1d6);
 }
 
 .container{
-background:white;
-padding:30px;
-border-radius:20px;
-text-align:center;
 width:90%;
-max-width:350px;
-box-shadow:0 10px 25px rgba(0,0,0,.3);
-z-index:2;
+max-width:420px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+color:#fff;
+z-index:10;
 }
 
 h1{
-color:#ff3366;
+font-size:34px;
 margin-bottom:15px;
 }
 
-p{
-margin-bottom:20px;
+.subtitle{
 font-size:18px;
+line-height:28px;
+margin-bottom:25px;
 }
 
 button{
-padding:12px 25px;
-font-size:18px;
+padding:15px 35px;
 border:none;
-border-radius:30px;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
 cursor:pointer;
+background:#fff;
+color:#ff2d75;
 transition:.3s;
 }
 
-#yes{
-background:#ff3366;
-color:white;
-margin-right:10px;
+button:hover{
+transform:scale(1.08);
 }
 
-#no{
-background:#555;
-color:white;
-position:relative;
-}
-
-#message{
-margin-top:20px;
-font-size:22px;
-color:#ff0066;
-font-weight:bold;
+.letter{
 display:none;
+margin-top:25px;
+background:#fff;
+color:#444;
+padding:20px;
+border-radius:20px;
+animation:fade .6s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 
 .heart{
 position:absolute;
-color:red;
-font-size:25px;
-animation:float 6s linear infinite;
-opacity:.7;
+bottom:-50px;
+font-size:30px;
+animation:float 8s linear infinite;
+opacity:.8;
 }
 
 @keyframes float{
 0%{
-transform:translateY(100vh);
+transform:translateY(0);
+opacity:1;
 }
 100%{
 transform:translateY(-120vh);
+opacity:0;
 }
 }
 </style>
-
 </head>
+
 <body>
 
+<div class="heart" style="left:5%;animation-delay:0s;">❤️</div>
+<div class="heart" style="left:18%;animation-delay:2s;">💖</div>
+<div class="heart" style="left:35%;animation-delay:4s;">💕</div>
+<div class="heart" style="left:52%;animation-delay:1s;">💗</div>
+<div class="heart" style="left:68%;animation-delay:3s;">❤️</div>
+<div class="heart" style="left:82%;animation-delay:5s;">💖</div>
+
 <div class="container">
-<h1>❤️ Love Confession ❤️</h1>
 
-<p>Do you love me? 🥺</p>
+<h1>Jisan ❤️ Nisita</h1>
 
-<button id="yes">Yes ❤️</button>
-<button id="no">No 😅</button>
+<p class="subtitle">
+Every moment with you is my favorite memory. ❤️
+</p>
 
-<div id="message">
-I knew it! 😍❤️<br>
-Love You Forever 💖
+<button onclick="openLetter()">
+💌 Open My Heart
+</button>
+
+<div class="letter" id="letter">
+  <h2 style="color:#ff2d75;">Dear Nisita ❤️</h2>
+
+<p style="margin-top:15px;line-height:30px;font-size:18px;">
+
+তুমি আমার জীবনের সবচেয়ে সুন্দর উপহার। 💖<br><br>
+
+তোমার হাসি আমার মন ভালো করে দেয়,
+তোমার কণ্ঠ শুনলেই সব দুঃখ ভুলে যাই। 🌹<br><br>
+
+আমি প্রতিদিন শুধু একটা জিনিস চাই...
+তুমি যেন সবসময় আমার পাশে থাকো। 🥺❤️<br><br>
+
+I Love You Today,<br>
+Tomorrow,<br>
+And Forever. 💕
+
+</p>
+
+<h3 style="margin-top:20px;color:#ff2d75;">
+— Yours, Jisan ❤️
+</h3>
+
+<br>
+
+<button id="yesBtn" onclick="showLove()">
+❤️ Yes, Forever
+</button>
+
+<button id="noBtn"
+style="margin-left:10px;background:#ff4d6d;color:white;"
+onmouseover="moveNoButton()"
+ontouchstart="moveNoButton()">
+🙈 No
+</button>
+
+<div id="finalMessage"
+style="display:none;margin-top:20px;color:#ff2d75;font-size:24px;font-weight:bold;">
+
+💍 Yayy!! ❤️<br>
+Jisan ❤️ Nisita Forever ♾️
+
+</div>
+
 </div>
 
 </div>
 
 <script>
 
-const no=document.getElementById("no");
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
 
-no.addEventListener("touchstart",move);
-no.addEventListener("mouseover",move);
+function showLove(){
+document.getElementById("finalMessage").style.display="block";
+}
 
-function move(){
+function moveNoButton(){
 
-let x=Math.random()*(window.innerWidth-100);
+const btn=document.getElementById("noBtn");
 
-let y=Math.random()*(window.innerHeight-50);
+const x=Math.random()*(window.innerWidth-120);
 
-no.style.position="fixed";
-no.style.left=x+"px";
-no.style.top=y+"px";
+const y=Math.random()*(window.innerHeight-80);
+
+btn.style.position="fixed";
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+
+}// ❤️ Create floating hearts continuously
+setInterval(() => {
+
+    const heart = document.createElement("div");
+    heart.innerHTML = ["❤️","💖","💕","💗","💘"][Math.floor(Math.random()*5)];
+    heart.className = "heart";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+
+}, 400);
+
+// ❤️ Confetti hearts when YES is clicked
+function createBurst(){
+
+    for(let i=0;i<40;i++){
+
+        const h=document.createElement("div");
+
+        h.innerHTML="❤️";
+        h.style.position="fixed";
+        h.style.left="50%";
+        h.style.top="50%";
+        h.style.fontSize=(15+Math.random()*20)+"px";
+        h.style.pointerEvents="none";
+        h.style.transition="all 2s ease";
+
+        document.body.appendChild(h);
+
+        setTimeout(()=>{
+
+            h.style.left=(Math.random()*100)+"vw";
+            h.style.top=(Math.random()*100)+"vh";
+            h.style.opacity="0";
+
+        },20);
+
+        setTimeout(()=>h.remove(),2200);
+
+    }
 
 }
 
-document.getElementById("yes").onclick=function(){
-
-document.getElementById("message").style.display="block";
-
-confetti();
-
-}
-
-function confetti(){
-
-for(let i=0;i<120;i++){
-
-let h=document.createElement("div");
-
-h.innerHTML="❤️";
-
-h.className="heart";
-
-h.style.left=Math.random()*100+"vw";
-
-h.style.animationDuration=(3+Math.random()*3)+"s";
-
-h.style.fontSize=(20+Math.random()*25)+"px";
-
-document.body.appendChild(h);
-
-setTimeout(()=>h.remove(),6000);
-
-}
-
-}
-
-for(let i=0;i<30;i++){
-
-let h=document.createElement("div");
-
-h.innerHTML="❤️";
-
-h.className="heart";
-
-h.style.left=Math.random()*100+"vw";
-
-h.style.animationDuration=(4+Math.random()*4)+"s";
-
-h.style.fontSize=(18+Math.random()*18)+"px";
-
-document.body.appendChild(h);
-
-}
+document.getElementById("yesBtn").addEventListener("click",createBurst);
 
 </script>
 
